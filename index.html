@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라빗츠 스토리 정주행</title>
+<meta name="claude:search" content="앙상블 스타즈 Ra*bits 멤버(나즈나, 토모야, 하지메, 미츠루)가 나오는 메인 스토리, 이벤트, 스카우트를 개최일 순으로 모은 정주행 체크리스트. 멤버·종류·시대별로 거르고 검색하며, 읽은 스토리에 체크하면 진행률이 보인다. 하늘색과 흰색의 토끼 테마 타임라인.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4fbff,#0d1b26);--card:light-dark(#fff,#142836);--ink:light-dark(#10324a,#e3f4ff);--mute:light-dark(#57758a,#9dbbd0);--sky:light-dark(#5cc6f2,#3aa8d8);--deep:light-dark(#1d7fb5,#7fd3f7);--pink:light-dark(#ff7aa8,#ff8fb6);--line:light-dark(#d6ecf8,#21405a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1}
+a{color:var(--deep)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);color:#08324d;padding:28px 16px 34px;position:relative;overflow:hidden}
+:root:not([data-theme=light]) .hero{color:light-dark(#08324d,#04202f)}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,6vw,54px);margin:0 0 10px}
+.hero p{margin:0;max-width:34em;font-size:17px}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.big b{font:400 64px/1 Jua,sans-serif}
+.big span{font-size:18px}
+.bar{height:14px;background:rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;width:0;transition:width .4s}
+.mem{display:grid;gap:12px;background:rgba(255,255,255,.85);color:#10324a;border-radius:22px;padding:18px}
+.mem div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.8em;align-items:center;gap:10px;font-size:15px}
+.mem .bar{background:#e2f3fb;margin:0}
+.mem .bar i{background:var(--c)}
+.mem em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ears{position:absolute;right:-30px;bottom:-40px;width:260px;opacity:.35;z-index:0}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <svg class="ears" viewBox="0 0 200 220" aria-hidden="true"><g fill="#fff"><ellipse cx="62" cy="70" rx="26" ry="70" transform="rotate(-12 62 70)"/><ellipse cx="138" cy="70" rx="26" ry="70" transform="rotate(12 138 70)"/><circle cx="100" cy="165" r="62"/></g><g fill="#ffb3cc"><ellipse cx="62" cy="74" rx="11" ry="48" transform="rotate(-12 62 74)"/><ellipse cx="138" cy="74" rx="11" ry="48" transform="rotate(12 138 74)"/></g></svg>
+ <div class="in">
+  <div>
+   <h1>라빗츠 스토리 정주행</h1>
+   
+   <div class="big"><b id="pct">0%</b><span id="cnt">0 / 0 읽음</span></div>
+   <div class="bar"><i id="pbar"></i></div>
+  </div>
+  <div class="mem" id="mem"></div>
+ </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .in{max-width:1100px;margin:0 auto;padding:6px 12px;display:grid;gap:6px}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.chips::-webkit-scrollbar{display:none}
+.grp{display:contents}
+.sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;min-height:30px;cursor:pointer;font-size:13px}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:light-dark(#fff,#0d1b26)}
+.row2{display:flex;gap:8px;align-items:center}
+.search{flex:1;min-height:34px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--card);font-size:16px}
+.tog{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:13px;white-space:nowrap}
+.tog input{width:18px;height:18px;accent-color:var(--pink)}
+</style>
+<nav class="tools" aria-label="거르기">
+ <div class="in">
+  <div class="chips"><div class="grp" id="fm"></div><span class="sep"></span><div class="grp" id="ft"></div><span class="sep"></span><div class="grp" id="fe"></div></div>
+  <div class="row2"><input class="search" id="q" type="search" placeholder="제목 검색"><label class="tog"><input type="checkbox" id="unread">안 읽은 것만</label></div>
+ </div>
+</nav>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:8px 16px 60px}
+.yr{display:flex;align-items:baseline;gap:12px;margin:34px 0 12px;border-bottom:3px solid var(--sky);padding-bottom:6px}
+.yr h2{font-size:38px;margin:0;color:var(--deep)}
+.yr span{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bd{padding:8px 9px 9px;gap:3px}.kr{font-size:14px!important}.jp{font-size:11px!important}.tag{font-size:11px!important;padding:2px 6px!important}.chk{font-size:12px!important;min-height:32px!important}.ban small{font-size:10px!important;padding:2px 6px!important}.yr h2{font-size:28px!important}.yr{margin:22px 0 8px!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.done{opacity:.55}
+.ban{position:relative;aspect-ratio:456/168;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px;color:#fff;text-decoration:none;overflow:hidden}
+.ban::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.35) 0 18%,transparent 19%),radial-gradient(circle at 15% 110%,rgba(255,255,255,.25) 0 30%,transparent 31%)}
+.ban.m{background:#ff7aa8}.ban.e{background:#3aa8d8}.ban.s{background:#f2b33d}
+.ban b{position:relative;font:400 22px/1 Jua,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.ban small{position:relative;background:rgba(0,0,0,.28);border-radius:99px;padding:4px 10px;font-size:13px}
+.ban.img{aspect-ratio:auto;display:block;padding:0}
+.ban.img img{display:block;width:100%;height:auto}
+.ban.img::before,.ban.img b{display:none}
+.ban.img small{position:absolute;right:8px;bottom:8px}
+.bd{padding:12px 14px 14px;display:grid;gap:6px;flex:1}
+.kr{font:400 19px/1.25 Jua,sans-serif}
+.jp{color:var(--mute);font-size:14px}
+.ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;border-radius:99px;padding:3px 9px;background:light-dark(#eaf6fd,#1b3448)}
+.chk{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:14px}
+.chk input{width:22px;height:22px;accent-color:var(--pink)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<main id="list"><p class="empty">불러오는 중…</p></main>
+<div style="max-width:1100px;margin:0 auto;padding:0 16px 40px"><p class="note">이벤트·스카우트 배너는 직접 보내주신 위키 캡처에서 잘라 넣었어요. 등장 멤버는 해당 이벤트·스카우트에 카드가 있는 멤버 기준이고, 라빗츠 유닛 이벤트는 '전원'으로 표시했어요. 한국어 제목은 나무위키의 한국 서버 표기를 따랐고, '해외 서버 오리지널'은 일본 서버에 없는 한국·중국 등 해외 서버 전용 스토리예요(날짜는 중국 서버 기준). 찾지 못한 것은 원제만 적었어요. 체크 표시는 이 브라우저에만 저장돼요.</p></div>
+
+<script>
+{
+const D=[
+["2015-04-28","메인 스토리 (! 유메노사키 편)","メインストーリー","m","A","!"],
+["2015-05-21","스카우트! 마칭 밴드","スカウト！マーチングバンド","s","A","!"],
+["2015-06-17","봉사! 찻집 UNDEAD","ご奉仕！喫茶UNDEAD","e","h","!"],
+["2015-06-30","심판! 흑과 백의 듀얼","ジャッジ！白と黒のデュエル","e","n","!"],
+["2015-07-15","도전! 소원의 칠석제","挑戦！願いの七夕祭","e","A","!"],
+["2015-08-17","늦여름! 서머 레슨","晩夏　サマーレッスン","e","tm","!"],
+["2015-08-31","스카우트! 홀리데이","スカウト！ホリデー","s","nh","!"],
+["2015-09-15","백열! 유메노사키 학원 체육제","白熱！夢ノ咲学院体育祭","e","m","!"],
+["2015-09-30","반역! 왕의 기행","反逆！王の騎行","e","n","!"],
+["2015-09-30","스카우트! 쿵푸","スカウト！カンフー","s","t","!"],
+["2015-10-16","특훈! 울퉁불퉁한 페어레슨","特訓！凸凹なペアレッスン","e","h","!"],
+["2015-10-30","스카우트! 의사 선생님","スカウト！お医者さん","s","n","!"],
+["2015-11-26","스토리 포함 스카우트 미도리 편","ストーリー付きスカウト 翠編","s","t","!"],
+["2015-11-29","스카우트! 그리스 신화","スカウト！ギリシャ神話","s","m","!"],
+["2015-11-30","채광! 반짝이는 성야제","彩光！瞬きの星夜祭","e","nh","!"],
+["2015-12-31","대결! 화려한 괴도 VS 탐정단","対決！華麗なる怪盗VS探偵団","e","A","!"],
+["2016-01-27","스토리 포함 스카우트 이즈미 편","ストーリー付きスカウト 泉編","s","n","!"],
+["2016-01-30","스카우트! 티 파티","スカウト！ティーパーティー","s","h","!"],
+["2016-01-31","감사! 달콤씁쓸한 쇼콜라 페스티벌","感謝！ほろ苦ショコラフェス","e","tm","!"],
+["2016-02-14","스카우트! 유메노사키 청춘 RADIO♪","スカウト！夢ノ咲青春RADIO♪","s","n","!"],
+["2016-03-15","추억＊마리오네트의 실끝","追憶＊マリオネットの糸の先","e","A","!"],
+["2016-03-31","신바람! 마음과 꽃피는 몰 라이브","弾む！心と花咲くモールライブ","e","thm","!"],
+["2016-04-29","스카우트! 토이박스","スカウト！トイボックス","s","nm","!"],
+["2016-05-14","스카우트! 꿈빛 왕자님","スカウト！夢色王子様","s","t","!"],
+["2016-05-15","도약＊호수 위의 Principal","跳躍＊湖上のPrincipal","e","A","!"],
+["2016-07-14","스카우트! 프로즌 아이스","スカウト！フローズンアイス","s","n","!"],
+["2016-07-15","청하! 섬머 캠프","清夏！サマーキャンプ","e","A","!"],
+["2016-07-30","스카우트! 베스트 샷","スカウト！ベストショット","s","nh","!"],
+["2016-08-30","스카우트! 정열의 카르멘","スカウト！情熱のカルメン","s","t","!"],
+["2016-09-15","대항! 유메노사키 학원 체육제2","対抗！夢ノ咲学院体育祭2","e","nh","!"],
+["2016-09-29","스카우트! 후르츠 팔러","スカウト！フルーツパーラー","s","m","!"],
+["2016-10-14","스카우트! 장미십자 이야기","スカウト！薔薇十字物語","s","t","!"],
+["2016-10-31","리액트★매지컬 할로윈","リアクト★マジカルハロウィン","e","m","!"],
+["2016-11-14","스카우트! BADBOYS","スカウト！BADBOYS","s","A","!"],
+["2016-11-30","광휘★기사들의 스타라이트 페스티벌","光輝★騎士たちのスターライトフェスティバル","e","n","!"],
+["2016-12-14","스카우트! 녹턴","スカウト！ノクターン","s","h","!"],
+["2017-01-15","출발☆푸른 하늘의 드림 트래블","出発☆青天のドリームトラベル","e","hm","!"],
+["2017-01-26","스토리 포함 스카우트 소마 편","ストーリー付きスカウト 颯馬編","s","m","!"],
+["2017-01-30","스카우트! 살롱 드 떼","スカウト！サロン・ド・テ","s","h","!"],
+["2017-02-15","멜티♥달콤하게 녹는 쇼콜라 페스티벌","メルティ♥甘くほどけるショコラフェス","e","nth","!"],
+["2017-02-27","스카우트! 마음의 꽃다발","スカウト！想いの花束","s","m","!"],
+["2017-03-26","스토리 포함 스카우트 히나타 편","ストーリー付きスカウト ひなた編","s","h","!"],
+["2017-04-14","스카우트! 카드 배틀러","スカウト！カードバトラー","s","t","!"],
+["2017-04-30","꽃보라＊오월의 등자","花吹雪＊皐月の藤紫","e","m","!"],
+["2017-05-15","몰입! 재투성이의 대무대","なりきれ！灰かぶりの大舞台","e","t","!"],
+["2017-05-26","스토리 포함 스카우트 아도니스 편","ストーリー付きスカウト アドニス編","s","n","!"],
+["2017-05-30","스카우트! 속세 에어 라이드","スカウト！浮き世エアライド","s","m","!"],
+["2017-06-14","스카우트! 비블리오","スカウト！ビブリオ","s","h","!"],
+["2017-06-15","일곱 빛깔＊선샤워 페스타","なないろ＊サンシャワーフェスタ","e","n","!"],
+["2017-06-26","스토리 포함 스카우트 유즈루 편","ストーリー付きスカウト 弓弦編","s","t","!"],
+["2017-06-29","스카우트! 작은 왕님","スカウト！ちいさな王さま","s","m","!"],
+["2017-07-26","스토리 포함 스카우트 나즈나 편","ストーリー付きスカウト なずな編","s","n","!"],
+["2017-07-30","스카우트! 요괴 칠변화","スカウト！妖怪七変化","s","t","!"],
+["2017-08-15","헤매는 별＊흔들리는 빛, 플레이아데스의 밤","迷い星＊揺れる光、プレアデスの夜","e","h","!"],
+["2017-08-26","스토리 포함 스카우트 미츠루 편","ストーリー付きスカウト 光編","s","m","!"],
+["2017-09-14","스카우트! MERC STORIA","スカウト！メルクストーリア","s","A","!"],
+["2017-10-26","스토리 포함 스카우트 토리 편","ストーリー付きスカウト 桃李編","s","h","!"],
+["2017-10-31","귀신이 가득☆스위트 할로윈","お化けがいっぱい☆スイートハロウィン","e","A","!"],
+["2017-11-14","스카우트! 늑대와 빨간 모자","スカウト！狼と赤ずきん","s","n","!"],
+["2017-11-30","노엘＊천사들의 스타라이트 페스티벌","ノエル＊天使たちのスターライトフェスティバル","e","h","!"],
+["2017-12-14","스카우트! 윈터 산타","スカウト！ウィンターサンタ","s","th","!"],
+["2017-12-15","스로잉! 백은의 스노우 파이트","スローイング！白銀のスノーファイト","e","nm","!"],
+["2018-01-14","스카우트! 십이지(후편)","スカウト！十二支（後編）","s","m","!"],
+["2018-02-28","모멘트＊미래로 나아가는 답례제","モーメント＊未来へ進む返礼祭","e","A","!"],
+["2018-03-30","스카우트! 우편배달","スカウト！郵便配達","s","hm","!"],
+["2018-04-15","봄바람＊아이코닉한 북페어","春風＊アイコニックなブックフェア","e","m","!"],
+["2018-04-26","스토리 포함 스카우트 시노부 편","ストーリー付きスカウト 忍編","s","n","!"],
+["2018-04-30","공연! 희비극의 로미오와 줄리엣","公演！悲喜劇のロミオとジュリエット","e","ntm","!"],
+["2018-06-15","어뮤즈먼트☆고양이와 토끼의 라이브 파티","アミューズメント☆ネコとウサギのライブパーティ","e","A","!"],
+["2018-06-29","스카우트! 곤돌라","スカウト！ゴンドラ","s","h","!"],
+["2018-07-15","발사☆터지는 SplashPool!","ショット☆弾けてSplashPool！","e","t","!"],
+["2018-08-15","여름 하늘＊달리는 슈바르 라이브","夏空＊駆けるシュヴァルライブ","e","n","!"],
+["2018-08-31","십오야＊옥토끼가 뛰어오르는 문라이트","十五夜＊玉兎跳ねるムーンライト","e","A","!"],
+["2018-09-19","스토리 포함 스카우트 스바루 편","ストーリー付きスカウト スバル編","s","m","!"],
+["2018-09-29","스카우트! 사이언스","スカウト！サイエンス","s","t","!"],
+["2018-10-14","스카우트! 애프터눈","スカウト！アフタヌーン","s","h","!"],
+["2018-10-30","스카우트! 가을의 숲","スカウト！秋の森","s","n","!"],
+["2018-11-30","캐럴＊흰 눈과 성야의 스타라이트 페스티벌","キャロル＊白雪と聖夜のスターライトフェスティバル","e","A","!"],
+["2018-12-15","Rail◆눈 흩날리는 겨울의 고양이와 동백열차","Rail◆雪舞う冬の猫と椿列車","e","n","!"],
+["2019-01-15","리바이벌☆일몽의 다이너 라이브","リバイバル☆一夢のダイナーライブ","e","n","!"],
+["2019-01-30","스카우트! 투명과 가면","スカウト！透明と仮面","s","tm","!"],
+["2019-03-15","공에 영혼을 담아서! 청춘 플레이볼","一球入魂！青春プレイボール","e","th","!"],
+["2019-03-30","스카우트! 중2병 트러블","スカウト！中二病トラブル","s","n","!"],
+["2019-04-15","응원＊퍼지는 해피 스프링","エール＊広がるハッピースプリング！","e","A","!"],
+["2019-05-14","스카우트! 빌리어드","スカウト！ビリヤード","s","m","!"],
+["2019-05-31","교향＊축복의 마그놀리아","交響＊祝福のマグノリア","e","t","!"],
+["2019-06-14","스카우트! 라운드 게임","スカウト！ラウンドゲーム","s","h","!"],
+["2019-07-31","야광＊서머 나이트 페스티벌","夜光＊サマーナイトフェスティバル","e","A","!"],
+["2019-08-31","명조의 노래＊카나리아관의 야회","鳴鳥の歌＊金糸雀館のソワレ","e","n","!"],
+["2019-11-29","스카우트! 스노우돔","スカウト！スノウドーム","s","hm","!"],
+["2020-03-15","!! 메인 스토리 제1부 (MDM 등)","メインストーリー 第一部","m","A","!!"],
+["2020-03-25","피처 스카우트 미카 편","フィーチャースカウト みか編","s","th","!!"],
+["2020-04-14","스카우트! √AtoZ","スカウト！√AtoZ","s","m","!!"],
+["2020-05-10","피처 스카우트 코가 편","フィーチャースカウト 晃牙編","s","n","!!"],
+["2020-05-30","스카우트! 과자의 집","スカウト！お菓子の家","s","h","!!"],
+["2020-06-30","재개＊성장을 보이며 하이터치!","再開＊成長見せてハイタッチ！","e","A","!!"],
+["2020-07-25","피처 스카우트 미츠루 편","フィーチャースカウト 光編","s","m","!!"],
+["2020-07-30","스카우트! 데드 엔드 랜드","スカウト！デッドエンドランド","s","t","!!"],
+["2020-09-14","스카우트! 달맞이 이야기","スカウト！月見語り","s","n","!!"],
+["2020-10-10","피처 스카우트 토모야 편","フィーチャースカウト 友也編","s","tm","!!"],
+["2020-11-15","버라이어티와 태그／보기 타임!","バラエティとタッグ／ボギータイム！","e","A","!!"],
+["2020-11-30","SHUFFLE×밤의 장막과 버틀러","SHUFFLE×夜の帳とバトラー","e","n","!!"],
+["2020-12-14","스카우트! Branco","スカウト！Branco","s","h","!!"],
+["2020-12-30","스카우트! 황소 참배(전편)","スカウト！丑参り（前編）","s","t","!!"],
+["2021-01-25","피처 스카우트 나즈나 편","フィーチャースカウト なずな編","s","n","!!"],
+["2021-03-14","스카우트! 스프링 베드","スカウト！スプリングベッド","s","h","!!"],
+["2021-03-30","스카우트! RELOADED","スカウト！RELOADED","s","nt","!!"],
+["2021-04-30","Wander! 블랙 버니 in UNDERLAND","Wander！ブラックバニー in UNDERLAND","e","A","!!"],
+["2021-06-10","피처 스카우트 아이라 편","フィーチャースカウト 藍良編","s","nh","!!"],
+["2021-06-25","피처 스카우트 마코토 편","フィーチャースカウト 真編","s","m","!!"],
+["2021-06-29","스카우트! 젬스피어","スカウト！ジェムスフィア","s","nm","!!"],
+["2021-08-10","피처 스카우트 히이로 편","フィーチャースカウト 一彩編","s","h","!!"],
+["2021-09-15","『SS』편／6th Stage 생츄어리","『SS』編／6th Stage サンクチュアリ","m","A","!!"],
+["2021-10-14","스카우트! 드라마티카","スカウト！ドラマティカ","s","t","!!"],
+["2021-10-30","스카우트! 솔레유","スカウト！ソレイユ","s","m","!!"],
+["2021-12-25","피처 스카우트 니키 편","フィーチャースカウト ニキ編","s","t","!!"],
+["2022-01-25","피처 스카우트 하지메 편","フィーチャースカウト 創編","s","hm","!!"],
+["2022-02-10","피처 스카우트 쿠로 편","フィーチャースカウト 紅郎編","s","t","!!"],
+["2022-02-27","스카우트! 색채백화","スカウト！色彩百花","s","m","!!"],
+["2022-03-10","피처 스카우트 케이토 편","フィーチャースカウト 敬人編","s","n","!!"],
+["2022-03-15","맹아＊변해가는 에르미타주","萌芽＊うつろいゆくエルミタージュ","e","h","!!"],
+["2022-03-30","스카우트! 변덕쟁이 시티라이더","スカウト！きまぐれシティライダー","s","nh","!!"],
+["2022-05-10","피처 스카우트 이즈미 편 2","フィーチャースカウト 泉編2","s","h","!!"],
+["2022-05-25","피처 스카우트 나즈나 편 2","フィーチャースカウト なずな編2","s","n","!!"],
+["2022-05-30","스카우트! 달달 헝그리","スカウト！甜々ハングリー","s","m","!!"],
+["2022-06-11","스카우트! 타임 퍼즐 White 편 (시광대리인 콜라보)","해외 서버 오리지널","s","n","!!"],
+["2022-06-15","광명◆드넓은 하늘을 우러러보는 삼광조","光明◆大空を仰ぐ三光鳥","e","n","!!"],
+["2022-06-30","분단 유메노사키／희망을 거는 칠석제","分断夢ノ咲／希望を架ける七夕祭","e","m","!!"],
+["2022-07-10","피처 스카우트 하지메 편 2","フィーチャースカウト 創編2","s","th","!!"],
+["2022-07-30","스카우트! 애니멀즈","スカウト！アニマルズ","s","nt","!!"],
+["2022-08-11","스카우트! 환상 동화","해외 서버 오리지널","s","h","!!"],
+["2022-08-15","격전 유메노사키／존재를 알리는 체육제!","激闘夢ノ咲／存在示す体育祭！","e","t","!!"],
+["2022-09-30","방랑 유메노사키／대륙으로 수학여행!","放浪夢ノ咲／大陸へ修学旅行！","e","thm","!!"],
+["2022-10-30","스카우트! 돌리나이트","スカウト！ドーリーナイト","s","hm","!!"],
+["2022-11-25","피처 스카우트 아라시 편 2","フィーチャースカウト 嵐編2","s","n","!!"],
+["2022-11-27","스카우트! 놀라움의 여정","해외 서버 오리지널","s","t","!!"],
+["2022-12-14","스카우트! Flambé!","スカウト！Flambé！","s","t","!!"],
+["2023-01-15","사회인☆첫 출발 새롭게 GO!","社会人☆門出を出発新GO！","e","A","!!"],
+["2023-01-17","스카우트! 새봄의 속삭임","해외 서버 오리지널","s","n","!!"],
+["2023-02-27","스카우트! 볼 빨간 플러시","スカウト！赤面フラッシュ","s","m","!!"],
+["2023-03-10","피처 스카우트 미츠루 편 2","フィーチャースカウト 光編2","s","m","!!"],
+["2023-03-30","스카우트! 스콜피온의 독","スカウト！スコルピオの毒","s","t","!!"],
+["2023-04-29","스카우트! 틀림×불합격","スカウト！バツ×バッテン","s","n","!!"],
+["2023-05-30","스카우트! 비블리온","スカウト！ビブリオン","s","h","!!"],
+["2023-06-15","무한대★우리의 가능성 패러렐 월드","無限大★僕らの可能性パラレルワールド","e","A","!!"],
+["2023-07-15","요리 대결／표류? 아일랜드","料理対決／漂流？アイランド","e","n","!!"],
+["2023-07-30","스카우트! 환상야광","スカウト！幻想夜光","s","t","!!"],
+["2023-08-10","피처 스카우트 테토라 편 2","フィーチャースカウト 鉄虎編2","s","h","!!"],
+["2023-08-14","스카우트! Knight Killers","スカウト！ナイトキラーズ","s","n","!!"],
+["2023-08-31","Remplacer＊말하는 인형과 레종 데트르","Remplacer＊語る人形とレゾンデートル","e","n","!!"],
+["2023-09-14","스카우트! 스포츠 서바이버","スカウト！スポーツサバイバー","s","m","!!"],
+["2023-09-15","수수께끼・풀이／이스케이프 맨션","謎・解／エスケープマンション","e","hm","!!"],
+["2023-09-29","스카우트! 프라이빗 룸","スカウト！プライベートルーム","s","m","!!"],
+["2023-10-02","스카우트! X번째 탐정 (명탐정 코난 콜라보)","해외 서버 오리지널","s","t","!!"],
+["2023-10-10","피처 스카우트 쿠로 편 2","フィーチャースカウト 紅郎編2","s","t","!!"],
+["2023-10-31","진검승부／검극 나이트","シンケン勝負／チャンバラナイト","e","h","!!"],
+["2023-11-29","스카우트! 컬러 코드","スカウト！カラーコード","s","th","!!"],
+["2023-12-30","스카우트! 황금천","スカウト！黄金天","s","m","!!"],
+["2024-01-10","피처 스카우트 토모야 편 2","フィーチャースカウト 友也編2","s","t","!!"],
+["2024-01-30","스카우트! 사랑을 부르는 카페","スカウト！恋こい喫茶","s","h","!!"],
+["2024-01-31","쇼콜라△눈동자 속의 캔디 하우스","ショコラ△瞳の中のキャンディーハウス","e","h","!!"],
+["2024-02-03","스카우트! 밝아 오는 아침","해외 서버 오리지널","s","h","!!"],
+["2024-02-10","피처 스카우트 히나타 편 2","フィーチャースカウト ひなた編2","s","m","!!"],
+["2024-02-14","스카우트! 미식가의 향기","スカウト！グルマンの香り","s","n","!!"],
+["2024-02-15","답해주고 싶은 마음／동그란 매화 눈송이","応えたい想い／つぶらな梅花雪花","e","th","!!"],
+["2024-03-10","피처 스카우트 슈 편 2","フィーチャースカウト 宗編2","s","t","!!"],
+["2024-03-15","","絶対に\"推し\"ができる部屋","e","h","!!"],
+["2024-03-25","피처 스카우트 코하쿠 편 2","フィーチャースカウト こはく編2","s","m","!!"],
+["2024-03-31","쌍두×유파／드래곤즈 헤드","双頭×流儀／ドラゴンズヘッド","e","t","!!"],
+["2024-04-07","스카우트! Jewel of Jekyll","해외 서버 오리지널","s","nm","!!"],
+["2024-04-30","SHUFFLE×속삭이는 EVIL TELEPHONE","SHUFFLE×囁くイービルTELEPHONE","e","h","!!"],
+["2024-05-25","크로스 스카우트・꽃 한 방울 / 늠연","クロススカウト・華一滴／凛然","s","n","!!"],
+["2024-06-10","크로스 스카우트・Promessa / Regola","クロススカウト・プロメッサ／Regola","s","h","!!"],
+["2024-06-30","챌린지 대회 VS GOURMET -Second piece-","オーディション VS GOURMET -Second piece-","m","m","!!"],
+["2024-08-15","챌린지 대회 VS AUDIENCE -Third piece-","オーディション VS AUDIENCE -Third piece-","m","n","!!"],
+["2024-08-25","크로스 스카우트・Brilliance Prince / starlight","クロススカウト・ブリリアンスプリンス／starlight","s","t","!!"],
+["2024-09-21","스카우트! Alluring Aspiration","해외 서버 오리지널","s","h","!!"],
+["2024-09-25","크로스 스카우트・VANQUISH / 형극","クロススカウト・VANQUISH／荊棘","s","m","!!"],
+["2024-10-14","크로스 스카우트・애트 홈 / 나른나른 Cat","クロススカウト・アットホーム／のびのびcat","s","n","!!"],
+["2024-10-30","크로스 스카우트・윙크 킬러 / Jumping","クロススカウト・ウィンクキラー／Jumping","s","h","!!"],
+["2024-12-15","OVER★뛰어넘어라 HRCN!","OVER★飛び越せHRCN!","e","A","!!"],
+["2025-01-25","크로스 스카우트・devoted to you / IDEAL","クロススカウト・devoted to you／IDEAL","s","h","!!"],
+["2025-02-27","크로스 스카우트・talk to me／WYWH","クロススカウト・talk to me／WYWH","s","n","!!"],
+["2025-03-15","SHUFFLE×타천사의 만찬회","SHUFFLE×堕天使の晩餐会","e","t","!!"],
+["2025-03-25","크로스 스카우트・unsafe／Maillard","クロススカウト・unsafe／Maillard","s","t","!!"],
+["2025-04-14","크로스 스카우트・만능 ACE / 필사적","クロススカウト・全能ACE／懸命","s","m","!!"],
+["2025-05-15","【메가 스트림】편 / STREAM1: Sailing Ceremony","【メガストリーム】編／STREAM1：Sailing Ceremony","e","n","!!"],
+["2025-05-30","크로스 스카우트・황무지의 날개／Bullwhip","クロススカウト・荒地の翅／Bullwhip","s","t","!!"],
+["2025-06-25","크로스 스카우트・만화 솔리대리티／discovery","クロススカウト・万華ソリダリティー／discovery","s","m","!!"],
+["2025-07-14","스카우트! 뜨거운 시선","スカウト！熱視線","s","h","!!"],
+["2025-08-25","Bright me up!! 스카우트 Stage:유즈루","Bright me up!!スカウト Stage：弓弦","s","n","!!"],
+["2025-08-31","감사제! 전하고 싶은 RaRaRa*Station","感謝祭！届けたいRaRaRa＊Station","e","A","!!"],
+["2025-10-25","특별 스케줄・밤 나들이","해외 서버 오리지널","e","m","!!"],
+["2025-11-15","SHUFFLE×쿠마쿠마 레스Q!","SHUFFLE×クマクマレスQ！","e","n","!!"],
+["2025-12-10","Bright me up!! 스카우트 Stage:타츠미","Bright me up!!スカウト Stage：巽","s","h","!!"],
+["2026-01-14","스카우트! 천마행공","スカウト！天馬行空","s","t","!!"],
+["2026-02-28","감사제☆돌고 도는 Orbit","感謝祭☆巡り巡るOrbit","e","m","!!"],
+["2026-04-25","Bright me up!! 스카우트 Stage:라이카","Bright me up!!スカウト Stage：ライカ","s","n","!!"],
+["2026-05-10","Bright me up!! 스카우트 Stage:미츠루","Bright me up!!スカウト Stage：光","s","m","!!"],
+["2026-06-29","스카우트! 유니콘 왕자와 성장캐 토끼","スカウト！一角獣の王子と伸びしろウサギ","s","nm","!!"],
+["2026-06-30","월드 투어 편／AREA03 Special for Princess! VS Ra*bits","ワールドツアー編／AREA03 Special for Princess! VS Ra*bits","e","th","!!"],
+["2026-07-14","스카우트! Lo-Fi BEATS","スカウト！Lo-Fi BEATS","s","t","!!"],
+["2026-09-11","스카우트! MEME:ID","スカウト！MEME：ID","s","h","!!"],
+["2026-09-25","Bright me up!! 스카우트 Stage:HiMERU","Bright me up!!スカウト Stage：HiMERU","s","m","!!"],
+["2026-10-14","스카우트! Ambassador／식도락","スカウト！Ambassador／ショクドウラク","s","t","!!"],
+["2026-11-15","비기습득☆가자, HAOHAO라비!","奥義修得☆それゆけ、HAOHAOらび！","e","A","!!"]
+];
+const MEM={n:["나즈나","#ff7aa8"],t:["토모야","#3aa8d8"],h:["하지메","#a98be0"],m:["미츠루","#f2a03d"]};
+const BN=["ご奉仕！喫茶UNDEAD", "ジャッジ！白と黒のデュエル", "挑戦！願いの七夕祭", "晩夏\u3000サマーレッスン", "白熱！夢ノ咲学院体育祭", "反逆！王の騎行", "特訓！凸凹なペアレッスン", "彩光！瞬きの星夜祭", "対決！華麗なる怪盗VS探偵団", "感謝！ほろ苦ショコラフェス", "追憶＊マリオネットの糸の先", "弾む！心と花咲くモールライブ", "跳躍＊湖上のPrincipal", "清夏！サマーキャンプ", "対抗！夢ノ咲学院体育祭2", "リアクト★マジカルハロウィン", "光輝★騎士たちのスターライトフェスティバル", "出発☆青天のドリームトラベル", "メルティ♥甘くほどけるショコラフェス", "花吹雪＊皐月の藤紫", "なりきれ！灰かぶりの大舞台", "なないろ＊サンシャワーフェスタ", "迷い星＊揺れる光、プレアデスの夜", "お化けがいっぱい☆スイートハロウィン", "ノエル＊天使たちのスターライトフェスティバル", "スローイング！白銀のスノーファイト", "モーメント＊未来へ進む返礼祭", "春風＊アイコニックなブックフェア", "公演！悲喜劇のロミオとジュリエット", "アミューズメント☆ネコとウサギのライブパーティ", "ショット☆弾けてSplashPool！", "夏空＊駆けるシュヴァルライブ", "十五夜＊玉兎跳ねるムーンライト", "キャロル＊白雪と聖夜のスターライトフェスティバル", "Rail◆雪舞う冬の猫と椿列車", "リバイバル☆一夢のダイナーライブ", "一球入魂！青春プレイボール", "エール＊広がるハッピースプリング！", "交響＊祝福のマグノリア", "夜光＊サマーナイトフェスティバル", "鳴鳥の歌＊金糸雀館のソワレ"];
+const B={};BN.forEach((n,i)=>B[n]="b/e"+String(i+1).padStart(2,"0")+".jpg");
+const BN2=["再開＊成長見せてハイタッチ！", "バラエティとタッグ／ボギータイム！", "SHUFFLE×夜の帳とバトラー", "Wander！ブラックバニー in UNDERLAND", "『SS』編／6th Stage サンクチュアリ", "萌芽＊うつろいゆくエルミタージュ", "光明◆大空を仰ぐ三光鳥", "分断夢ノ咲／希望を架ける七夕祭", "激闘夢ノ咲／存在示す体育祭！", "放浪夢ノ咲／大陸へ修学旅行！", "社会人☆門出を出発新GO！", "無限大★僕らの可能性パラレルワールド", "料理対決／漂流？アイランド", "Remplacer＊語る人形とレゾンデートル", "謎・解／エスケープマンション", "シンケン勝負／チャンバラナイト", "ショコラ△瞳の中のキャンディーハウス", "応えたい想い／つぶらな梅花雪花", "双頭×流儀／ドラゴンズヘッド", "SHUFFLE×囁くイービルTELEPHONE", "オーディション VS GOURMET -Second piece-", "オーディション VS AUDIENCE -Third piece-", "OVER★飛び越せHRCN!", "SHUFFLE×堕天使の晩餐会", "感謝祭！届けたいRaRaRa＊Station", "SHUFFLE×クマクマレスQ！", "感謝祭☆巡り巡るOrbit", "ワールドツアー編／AREA03 Special for Princess! VS Ra*bits", "奥義修得☆それゆけ、HAOHAOらび！"];
+BN2.forEach((n,i)=>B[n]="b/f"+String(i+1).padStart(2,"0")+".jpg");
+const BN3=["スカウト！スノウドーム", "スカウト！ビリヤード", "スカウト！ラウンドゲーム", "スカウト！中二病トラブル", "スカウト！透明と仮面","スカウト！夢ノ咲青春RADIO♪","ストーリー付きスカウト 泉編","スカウト！ティーパーティー","ストーリー付きスカウト 翠編","スカウト！ギリシャ神話","スカウト！お医者さん","スカウト！マーチングバンド","スカウト！アフタヌーン","スカウト！サイエンス","ストーリー付きスカウト スバル編","ストーリー付きスカウト 忍編","スカウト！郵便配達","スカウト！十二支（後編）","スカウト！ウィンターサンタ","スカウト！狼と赤ずきん","ストーリー付きスカウト 桃李編","スカウト！メルクストーリア","ストーリー付きスカウト 光編","ストーリー付きスカウト なずな編","スカウト！妖怪七変化","ストーリー付きスカウト 弓弦編","スカウト！ちいさな王さま","スカウト！ビブリオ","スカウト！浮き世エアライド","ストーリー付きスカウト アドニス編","ストーリー付きスカウト ひなた編","スカウト！カードバトラー","スカウト！想いの花束","ストーリー付きスカウト 颯馬編","スカウト！サロン・ド・テ","スカウト！ノクターン","スカウト！BADBOYS","スカウト！フルーツパーラー","スカウト！薔薇十字物語","スカウト！情熱のカルメン","スカウト！ベストショット","スカウト！フローズンアイス","スカウト！トイボックス","スカウト！夢色王子様","スカウト！カンフー","スカウト！ホリデー","スカウト！秋の森","スカウト！ゴンドラ","スカウト！√AtoZ","スカウト！お菓子の家","スカウト！デッドエンドランド","スカウト！月見語り","スカウト！Branco","スカウト！丑参り（前編）","スカウト！スプリングベッド","スカウト！RELOADED","スカウト！ジェムスフィア","スカウト！ドラマティカ","スカウト！ソレイユ","スカウト！色彩百花","スカウト！きまぐれシティライダー","スカウト！甜々ハングリー","スカウト！アニマルズ","スカウト！ドーリーナイト","スカウト！赤面フラッシュ","スカウト！スコルピオの毒","スカウト！バツ×バッテン","スカウト！ビブリオン","スカウト！幻想夜光","スカウト！ナイトキラーズ","スカウト！スポーツサバイバー","スカウト！プライベートルーム","スカウト！カラーコード","スカウト！黄金天","スカウト！恋こい喫茶","スカウト！グルマンの香り","スカウト！熱視線","スカウト！一角獣の王子と伸びしろウサギ","スカウト！Lo-Fi BEATS","スカウト！MEME：ID","スカウト！Ambassador／ショクドウラク","SELECTION 10 UNIT SONG 09 記念スカウト『Fight Is Only Fate』","SELECTION 10 UNIT SONG 04 記念スカウト『らびゅ&ピース伝説』","SELECTION 10 UNIT SONG 01 記念スカウト『僕のウィーク・ポイント』","COVER SONG 02 スカウト","アルバム発売記念スカウト Ra*bits","クロススカウト・華一滴／凛然","クロススカウト・プロメッサ／Regola","クロススカウト・ブリリアンスプリンス／starlight","クロススカウト・VANQUISH／荊棘","クロススカウト・アットホーム／のびのびcat","クロススカウト・ウィンクキラー／Jumping","クロススカウト・devoted to you／IDEAL","クロススカウト・talk to me／WYWH","クロススカウト・unsafe／Maillard","クロススカウト・全能ACE／懸命","クロススカウト・荒地の翅／Bullwhip","クロススカウト・万華ソリダリティー／discovery","フィーチャースカウト みか編","フィーチャースカウト 晃牙編","フィーチャースカウト 光編","フィーチャースカウト 友也編","フィーチャースカウト ひなた編2","Bright me up!!スカウト Stage：弓弦","Bright me up!!スカウト Stage：ライカ","Bright me up!!スカウト Stage：HiMERU","フィーチャースカウト なずな編","フィーチャースカウト 藍良編","フィーチャースカウト 真編","フィーチャースカウト 一彩編","フィーチャースカウト ニキ編","フィーチャースカウト 創編","フィーチャースカウト 紅郎編","フィーチャースカウト 敬人編","フィーチャースカウト 泉編2","フィーチャースカウト なずな編2","フィーチャースカウト 創編2","フィーチャースカウト 光編2","フィーチャースカウト 鉄虎編2","フィーチャースカウト 紅郎編2","フィーチャースカウト 宗編2","フィーチャースカウト こはく編2","Bright me up!!スカウト Stage：光","スカウト！天馬行空","スカウト！Flambé！","Bright me up!!スカウト Stage：巽","フィーチャースカウト 嵐編2","フィーチャースカウト 友也編2","絶対に\"推し\"ができる部屋","【メガストリーム】編／STREAM1：Sailing Ceremony"];
+BN3.forEach((n,i)=>B[n]="b/s"+String(i+1).padStart(2,"0")+".jpg");
+const BO=["스카우트! 타임 퍼즐 White 편 (시광대리인 콜라보)", "스카우트! 환상 동화", "스카우트! 놀라움의 여정", "스카우트! X번째 탐정 (명탐정 코난 콜라보)", "스카우트! 밝아 오는 아침", "스카우트! Jewel of Jekyll", "스카우트! Alluring Aspiration","특별 스케줄・밤 나들이","스카우트! 새봄의 속삭임"];
+BO.forEach((n,i)=>B[n]="b/o"+String(i+1).padStart(2,"0")+".jpg");
+const TYPE={m:"메인",e:"이벤트",s:"스카우트"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="rabits-read-v1";
+let read={};try{read=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}};
+const id=r=>r[0]+"|"+r[2];
+const has=(r,k)=>r[4]==="A"||r[4].includes(k);
+const st={m:"all",t:"all",e:"all",q:"",u:false};
+const mk=(el,opts,key)=>{el.innerHTML=opts.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${st[key]===v}">${l}</button>`).join("");el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;st[key]=b.dataset.v;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}};
+mk(document.getElementById("fm"),[["all","전체 멤버"],...Object.entries(MEM).map(([k,v])=>[k,v[0]])],"m");
+mk(document.getElementById("ft"),[["all","모든 종류"],["m","메인"],["e","이벤트"],["s","스카우트"]],"t");
+mk(document.getElementById("fe"),[["all","! + !!"],["!","!"],["!!","!!"]],"e");
+document.getElementById("q").oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
+document.getElementById("unread").onchange=e=>{st.u=e.target.checked;render()};
+const list=document.getElementById("list");
+function stats(){
+ const n=D.filter(r=>read[id(r)]).length;
+ const p=Math.round(n/D.length*100);
+ document.getElementById("pct").textContent=p+"%";
+ document.getElementById("cnt").textContent=`${n} / ${D.length} 읽음`;
+ document.getElementById("pbar").style.width=p+"%";
+ document.getElementById("mem").innerHTML=Object.entries(MEM).map(([k,[nm,c]])=>{const a=D.filter(r=>has(r,k)),d=a.filter(r=>read[id(r)]).length;return `<div style="--c:${c}"><span class="jua">${nm}</span><span class="bar"><i style="width:${a.length?d/a.length*100:0}%"></i></span><em>${d}/${a.length}</em></div>`}).join("");
+}
+function render(){
+ const rows=D.filter(r=>(st.m==="all"||has(r,st.m))&&(st.t==="all"||r[3]===st.t)&&(st.e==="all"||r[5]===st.e)&&(!st.u||!read[id(r)])&&(!st.q||(r[1]+" "+r[2]).toLowerCase().includes(st.q)));
+ if(!rows.length){list.innerHTML='<p class="empty">조건에 맞는 스토리가 없어요.</p>';return}
+ const by={};rows.forEach(r=>{(by[r[0].slice(0,4)]??=[]).push(r)});
+ list.innerHTML=Object.entries(by).map(([y,rs])=>`<section><div class="yr"><h2>${y}</h2><span>${rs.length}개</span></div><div class="grid">${rs.map(card).join("")}</div></section>`).join("");
+}
+function card(r){
+ const k=id(r),done=!!read[k],img=B[r[2]]||B[r[1]];
+ const mem=r[4]==="A"?'<span class="tag">라빗츠 전원</span>':[...r[4]].map(c=>`<span class="tag" style="box-shadow:inset 3px 0 0 ${MEM[c][1]}">${MEM[c][0]}</span>`).join("");
+ const d=r[0].slice(5).replace("-",".");
+ return `<article class="card${done?" done":""}"><div class="ban ${r[3]}${img?" img":""}">${img?`<img src="${img}" alt="" loading="lazy">`:""}<b>${TYPE[r[3]]}</b><small>${img?TYPE[r[3]]+" · ":""}${r[5]} · ${d}</small></div><div class="bd"><div class="kr">${esc(r[1]||r[2])}</div>${r[1]?`<div class="jp" lang="ja">${esc(r[2])}</div>`:'<div class="jp">한국어 제목 없음</div>'}<div class="ft">${mem}<label class="chk"><input type="checkbox" data-k="${esc(k)}"${done?" checked":""}>읽음</label></div></div></article>`;
+}
+list.addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(!c)return;if(c.checked)read[c.dataset.k]=1;else delete read[c.dataset.k];save();c.closest(".card").classList.toggle("done",c.checked);stats();if(st.u&&c.checked)render()});
+stats();render();
+}
+</script>
+</body>
+</html>
