@@ -102,6 +102,25 @@ main{max-width:1100px;margin:0 auto;padding:8px 16px 60px}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 .note{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
 </style>
+<style>
+.card{cursor:pointer}
+.rv{font-size:13px;color:var(--deep);border-left:3px solid var(--pink);padding-left:6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+dialog#dlg{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog#dlg::backdrop{background:rgba(8,30,45,.55)}
+.dl-ban img{display:block;width:100%;height:auto}
+.dl-ban.none{aspect-ratio:456/168;display:flex;align-items:center;justify-content:center;color:#fff;font:400 26px Jua,sans-serif}
+.dl-ban.m{background:#ff7aa8}.dl-ban.e{background:#3aa8d8}.dl-ban.s{background:#f2b33d}
+.dl-bd{padding:14px 16px 16px;display:grid;gap:8px}
+.dl-bd h3{margin:0;font-size:22px}
+.dl-meta{color:var(--mute);font-size:14px}
+.dl-bd textarea{width:100%;min-height:76px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:16px;font-family:inherit;color:inherit}
+.dl-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dl-row .cnt{color:var(--mute);font-size:12px;margin-left:auto}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-size:15px;cursor:pointer;background:var(--deep);color:light-dark(#fff,#0d1b26)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
+</style>
+<dialog id="dlg"><div style="position:relative"><div id="dlBan" class="dl-ban"></div><button class="x" id="dlX" aria-label="닫기">×</button></div><div class="dl-bd"><h3 id="dlT"></h3><div class="dl-meta" id="dlJ" lang="ja"></div><div class="dl-meta" id="dlM"></div><div class="ft" id="dlTags"></div><label for="dlR" class="jua" style="font-size:17px">한 줄 평</label><textarea id="dlR" maxlength="120" placeholder="이 스토리 어땠어요?"></textarea><div class="dl-row"><label class="chk"><input type="checkbox" id="dlRead">읽음</label><span class="cnt" id="dlC">0/120</span></div><div class="dl-row"><button class="btn ghost" id="dlDel">지우기</button><button class="btn" id="dlS" style="margin-left:auto">저장</button></div></div></dialog>
 <main id="list"><p class="empty">불러오는 중…</p></main>
 
 <script>
@@ -328,6 +347,8 @@ const TYPE={m:"메인",e:"이벤트",s:"스카우트"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="rabits-read-v1";
 let read={};try{read=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const RK="rabits-review-v1";let rev={};try{rev=JSON.parse(localStorage.getItem(RK)||"{}")||{}}catch(e){}
+const saveRev=()=>{try{localStorage.setItem(RK,JSON.stringify(rev))}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(read))}catch(e){}};
 const id=r=>r[0]+"|"+r[2];
 const has=(r,k)=>r[4]==="A"||r[4].includes(k);
@@ -357,9 +378,27 @@ function card(r){
  const k=id(r),done=!!read[k],img=B[r[2]]||B[r[1]];
  const mem=r[4]==="A"?'<span class="tag">라빗츠 전원</span>':[...r[4]].map(c=>`<span class="tag" style="box-shadow:inset 3px 0 0 ${MEM[c][1]}">${MEM[c][0]}</span>`).join("");
  const d=r[0].slice(5).replace("-",".");
- return `<article class="card${done?" done":""}"><div class="ban ${r[3]}${img?" img":""}">${img?`<img src="${img}" alt="" loading="lazy">`:""}<b>${TYPE[r[3]]}</b><small>${img?TYPE[r[3]]+" · ":""}${r[5]} · ${d}</small></div><div class="bd"><div class="kr">${esc(r[1]||r[2])}</div>${r[1]?`<div class="jp" lang="ja">${esc(r[2])}</div>`:'<div class="jp">한국어 제목 없음</div>'}<div class="ft">${mem}<label class="chk"><input type="checkbox" data-k="${esc(k)}"${done?" checked":""}>읽음</label></div></div></article>`;
+ return `<article class="card${done?" done":""}" data-k="${esc(k)}"><div class="ban ${r[3]}${img?" img":""}">${img?`<img src="${img}" alt="" loading="lazy">`:""}<b>${TYPE[r[3]]}</b><small>${img?TYPE[r[3]]+" · ":""}${r[5]} · ${d}</small></div><div class="bd"><div class="kr">${esc(r[1]||r[2])}</div>${r[1]?`<div class="jp" lang="ja">${esc(r[2])}</div>`:'<div class="jp">한국어 제목 없음</div>'}${rev[k]?`<div class="rv">${esc(rev[k])}</div>`:""}<div class="ft">${mem}<label class="chk"><input type="checkbox" data-k="${esc(k)}"${done?" checked":""}>읽음</label></div></div></article>`;
 }
 list.addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(!c)return;if(c.checked)read[c.dataset.k]=1;else delete read[c.dataset.k];save();c.closest(".card").classList.toggle("done",c.checked);stats();if(st.u&&c.checked)render()});
+const byId={};D.forEach(r=>byId[id(r)]=r);
+const dlg=document.getElementById("dlg"),dR=document.getElementById("dlR"),dC=document.getElementById("dlC");let cur=null;
+function openD(k){const r=byId[k];if(!r)return;cur=k;const img=B[r[2]]||B[r[1]];const ban=document.getElementById("dlBan");ban.className="dl-ban "+(img?"":"none "+r[3]);ban.innerHTML=img?`<img src="${img}" alt="">`:TYPE[r[3]];
+document.getElementById("dlT").textContent=r[1]||r[2];document.getElementById("dlJ").textContent=r[1]?r[2]:"";
+document.getElementById("dlM").textContent=`${r[0].replace(/-/g,".")} · ${TYPE[r[3]]} · ${r[5]}`;
+document.getElementById("dlTags").innerHTML=r[4]==="A"?'<span class="tag">라빗츠 전원</span>':[...r[4]].map(c=>`<span class="tag" style="box-shadow:inset 3px 0 0 ${MEM[c][1]}">${MEM[c][0]}</span>`).join("");
+document.getElementById("dlRead").checked=!!read[k];dR.value=rev[k]||"";dC.textContent=dR.value.length+"/120";
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+function closeD(){if(dlg.close)dlg.close();else dlg.removeAttribute("open");cur=null}
+function storeRev(){if(!cur)return;const v=dR.value.trim();if(v)rev[cur]=v;else delete rev[cur];saveRev()}
+dR.addEventListener("input",()=>{dC.textContent=dR.value.length+"/120"});
+document.getElementById("dlS").onclick=()=>{storeRev();closeD();render()};
+document.getElementById("dlDel").onclick=()=>{dR.value="";dC.textContent="0/120";storeRev();render()};
+document.getElementById("dlX").onclick=()=>{storeRev();closeD();render()};
+dlg.addEventListener("cancel",()=>{storeRev();setTimeout(render)});
+dlg.addEventListener("click",e=>{if(e.target===dlg){storeRev();closeD();render()}});
+document.getElementById("dlRead").onchange=e=>{if(!cur)return;if(e.target.checked)read[cur]=1;else delete read[cur];save();stats()};
+list.addEventListener("click",e=>{if(e.target.closest("label.chk"))return;const c=e.target.closest(".card");if(c)openD(c.dataset.k)});
 stats();render();
 }
 </script>
